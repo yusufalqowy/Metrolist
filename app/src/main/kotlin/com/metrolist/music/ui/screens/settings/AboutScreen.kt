@@ -60,6 +60,7 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -161,7 +162,7 @@ private fun ContributorAvatar(
     contentDescription: String? = null,
     onClick: (() -> Unit)? = null
 ) {
-    val fallback = painterResource(R.drawable.about_icon)
+    val fallback = painterResource(R.drawable.small_icon)
     Surface(
         onClick = onClick ?: {},
         enabled = onClick != null,
@@ -253,7 +254,7 @@ fun AboutScreen(
                     .padding(24.dp)
             ) {
                 Image(
-                    painter = painterResource(R.drawable.about_icon),
+                    painter = painterResource(R.drawable.small_icon),
                     contentDescription = stringResource(R.string.app_name),
                     colorFilter = ColorFilter.tint(
                         color = MaterialTheme.colorScheme.primary,
@@ -265,9 +266,10 @@ fun AboutScreen(
                 Spacer(Modifier.width(20.dp))
 
                 Column {
+                    val locale = LocalLocale.current.platformLocale
                     val metrolistName = stringResource(R.string.app_name)
-                        .lowercase(Locale.getDefault())
-                        .replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
+                        .lowercase(locale)
+                        .replaceFirstChar { if (it.isLowerCase()) it.titlecase(locale) else it.toString() }
                         .replace(" debug", "", true)
 
                     Text(
